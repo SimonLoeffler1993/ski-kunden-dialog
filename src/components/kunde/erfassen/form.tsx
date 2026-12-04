@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { ArrowRightIcon } from "@radix-ui/react-icons";
 import { cn } from "@/lib/utils";
+import { KUNDE_FELDLAENGEN } from "@/lib/feldlaengen";
 
 import { erfasseKundeSchema, ErfasseSkiKunde } from "@/types/skikundetypes";
 import { useKundeErstellen } from "@/contex/kundeerstellen-contex";
@@ -153,6 +154,7 @@ export default function KundeErfassungForm() {
                             autoComplete="given-name"
                             autoCapitalize="words"
                             enterKeyHint="next"
+                            maxLength={KUNDE_FELDLAENGEN.Vorname}
                             aria-invalid={!!errors.Vorname}
                             {...register("Vorname")}
                         />
@@ -165,6 +167,7 @@ export default function KundeErfassungForm() {
                             autoComplete="family-name"
                             autoCapitalize="words"
                             enterKeyHint="next"
+                            maxLength={KUNDE_FELDLAENGEN.Nachname}
                             aria-invalid={!!errors.Nachname}
                             {...register("Nachname")}
                         />
@@ -177,6 +180,7 @@ export default function KundeErfassungForm() {
                             autoComplete="street-address"
                             autoCapitalize="words"
                             enterKeyHint="next"
+                            maxLength={KUNDE_FELDLAENGEN.Strasse}
                             aria-invalid={!!errors.Strasse}
                             {...register("Strasse")}
                         />
@@ -229,11 +233,11 @@ export default function KundeErfassungForm() {
                 )}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
                     <Field id="Tel" label="Telefon" className="sm:col-span-3">
-                        <Input id="Tel" className={EINGABE} type="tel" autoComplete="tel" enterKeyHint="next" {...register("Tel")} />
+                        <Input id="Tel" className={EINGABE} type="tel" autoComplete="tel" enterKeyHint="next" maxLength={KUNDE_FELDLAENGEN.Tel} {...register("Tel")} />
                     </Field>
 
                     <Field id="Handy" label="Handy" error={errors.Handy?.message} className="sm:col-span-3">
-                        <Input id="Handy" className={EINGABE} type="tel" autoComplete="tel" enterKeyHint="next" {...register("Handy")} />
+                        <Input id="Handy" className={EINGABE} type="tel" autoComplete="tel" enterKeyHint="next" maxLength={KUNDE_FELDLAENGEN.Handy} {...register("Handy")} />
                     </Field>
 
                     <Field id="Email" label="E-Mail" error={errors.Email?.message} className="sm:col-span-6">
@@ -244,6 +248,7 @@ export default function KundeErfassungForm() {
                             autoComplete="email"
                             autoCapitalize="none"
                             enterKeyHint="done"
+                            maxLength={KUNDE_FELDLAENGEN.Email}
                             {...register("Email")}
                         />
                     </Field>
