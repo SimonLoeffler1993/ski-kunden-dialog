@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { TERMINALNAME_LAENGE } from "@/lib/feldlaengen";
 import { useState, useEffect } from "react";
 
 export default function TestPage() {
@@ -36,7 +37,7 @@ export default function TestPage() {
         <div>
             <h1>Test Page</h1>
             <p>This is a test page to verify client-side rendering.</p>
-            <Input type="text" onChange={(e) => setTerminal(e.target.value)} value={terminal}/>
+            <Input type="text" onChange={(e) => setTerminal(e.target.value)} value={terminal} maxLength={TERMINALNAME_LAENGE}/>
             <p>Aktuelles Terminal: {terminal}</p>
             <p>Verbindung: {verbinden ? "Aktiv" : "Inaktiv"}</p>
             <Button onClick={() => setVerbinden(!verbinden)}>

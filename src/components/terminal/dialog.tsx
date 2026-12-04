@@ -12,6 +12,7 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { TERMINALNAME_LAENGE } from "@/lib/feldlaengen"
 
 import { Dispatch, SetStateAction } from "react"
 import { TERMINALNAME_GEAENDERT } from "@/contex/terminalverbindung-contex"
@@ -49,7 +50,7 @@ export default function TerminalDialog({setzeTerminalName, terminalName}: Termin
                     </DialogHeader>
                     <div className="grid gap-4">
                         <div className="grid gap-3">
-                            <Input id="name" name="name" defaultValue={terminalName || ""} placeholder="Terminal Name" />
+                            <Input id="name" name="name" defaultValue={terminalName || ""} placeholder="Terminal Name" maxLength={TERMINALNAME_LAENGE} />
                         </div>
                     </div>
                     <DialogFooter>
